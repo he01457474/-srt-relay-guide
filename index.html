@@ -178,6 +178,30 @@
     .flow-box { width: 100%; }
     th, td { padding: 8px 8px; }
   }
+  .expect {
+    background: #12251a;
+    border-left: 4px solid #3ddc84;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.88rem;
+    color: #a8d8b8;
+  }
+  .expect strong { color: #c8ffd8; }
+  .what {
+    color: #8b8fa8;
+    font-size: 0.86rem;
+    margin: 4px 0 8px;
+  }
+  .toc { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 10px; padding: 14px 18px; margin-bottom: 36px; }
+  .toc a { color: #a0aaff; text-decoration: none; }
+  .toc li { margin: 4px 0; color: #c0c4d8; font-size: 0.92rem; }
+  .toc ol { padding-left: 1.4em; }
+  details { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; color: #a0aaff; font-weight: bold; font-size: 0.95rem; }
+  details p, details li { color: #c0c4d8; font-size: 0.9rem; margin-top: 8px; }
+  .filetree { font-family: 'Consolas', 'Microsoft JhengHei', monospace; background: #0d0f18; color: #c0c4d8; border-radius: 8px; padding: 12px 14px; font-size: 0.88rem; line-height: 1.9; white-space: pre-wrap; }
+  .filetree b { color: #7dd3fc; font-weight: normal; }
 </style>
 </head>
 <body>
@@ -193,222 +217,349 @@
 
 <header>
   <h1>📡 戶外直播設定教學</h1>
-  <p>你應該已收到管理員給的壓縮包 <code>你的ID-irl-bundle.zip</code>，<br>裡面有安裝工具 <code>install_noalbs.bat</code> 和你的連線資料 <code>你的ID-settings.txt</code></p>
+  <p>第一次設定大約 20～30 分鐘，之後每次開台只要 1 分鐘。<br>照著下面的步驟一步一步做就可以，不需要懂技術。</p>
 </header>
 
+<div class="toc">
+  <strong style="color:#fff;">目錄</strong>
+  <ol>
+    <li><a href="#about">這套系統在做什麼</a></li>
+    <li><a href="#zip">先看看管理員給你的壓縮包</a></li>
+    <li><a href="#obs">步驟 1：準備 OBS</a></li>
+    <li><a href="#install">步驟 2：執行安裝工具</a></li>
+    <li><a href="#sources">步驟 3：在 OBS 加入畫面來源</a></li>
+    <li><a href="#phone">步驟 4：設定手機推流 App</a></li>
+    <li><a href="#test">步驟 5：第一次測試</a></li>
+    <li><a href="#live">每次直播的順序</a></li>
+    <li><a href="#auto">自動切換畫面與聊天室指令</a></li>
+    <li><a href="#trouble">出問題時怎麼辦</a></li>
+  </ol>
+</div>
+
 <!-- 架構 -->
-<div class="section">
-  <div class="section-title">這套系統在幹嘛？</div>
-  <p>手機畫面先傳到雲端中繼站，再傳到你電腦上的「本機中繼」，OBS 從本機中繼抓畫面推上 Twitch。手機訊號短暫斷掉時，直播不會馬上中斷，訊號變差還會自動切換畫面。</p>
+<div class="section" id="about">
+  <div class="section-title">這套系統在做什麼？</div>
+  <p>你在戶外用手機拍攝，畫面會先送到管理員的<strong>雲端中繼站</strong>，再送到你家電腦上的 OBS，由 OBS 推上 Twitch。</p>
   <div class="flow">
     <div class="flow-box"><span class="icon">📱</span><span class="name">你的手機</span><span class="sub">Moblin / IRL Pro</span></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-box highlight"><span class="icon">☁️</span><span class="name">雲端中繼站</span><span class="sub">24 小時開著，管理員維護</span></div>
+    <div class="flow-box highlight"><span class="icon">☁️</span><span class="name">雲端中繼站</span><span class="sub">管理員維護，24 小時開著</span></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-box highlight"><span class="icon">💻</span><span class="name">你電腦的本機中繼</span><span class="sub">直播輔助自動開啟</span></div>
+    <div class="flow-box highlight"><span class="icon">💻</span><span class="name">你電腦的「本機中繼」</span><span class="sub">直播輔助會自動開</span></div>
     <div class="flow-arrow">→</div>
     <div class="flow-box"><span class="icon">🎬</span><span class="name">OBS</span><span class="sub">自動切換畫面</span></div>
     <div class="flow-arrow">→</div>
     <div class="flow-box"><span class="icon">🟣</span><span class="name">Twitch</span><span class="sub">你的頻道</span></div>
   </div>
-  <div class="tip">手機預設使用 <strong>SRTLA</strong>：可以同時用好幾條網路推流（例如 5G + Wi-Fi，或兩張 SIM 卡），一條斷了其他條會頂上；只有一條網路時也能正常使用。</div>
+  <p>這樣做的好處：</p>
+  <ul style="color:#c0c4d8; padding-left:1.3em; margin-bottom:12px;">
+    <li><strong>手機訊號斷一下，直播不會跟著斷</strong>：OBS 會自動切到「暫時離開（BRB）」畫面，訊號回來再自動切回。</li>
+    <li><strong>可以同時用好幾條網路（SRTLA）</strong>：例如 5G 加 Wi-Fi，或兩張 SIM 卡一起送，一條斷了其他條會頂上。</li>
+    <li><strong>電腦端全自動</strong>：開台時只要開一個程式，不用手動切畫面。</li>
+  </ul>
+  <div class="tip"><strong>需要準備：</strong>一台 Windows 電腦（開台時要開著）、OBS（免費）、一支手機（iPhone 用 Moblin，Android 用 IRL Pro，都免費）。</div>
+</div>
+
+<!-- 壓縮包 -->
+<div class="section" id="zip">
+  <div class="section-title">先看看管理員給你的壓縮包</div>
+  <p>管理員會私訊給你一個壓縮檔，檔名像 <code>你的ID-irl-bundle.zip</code>。</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-header"><span class="mini-num">1</span><h3>先解壓縮</h3></div>
+      <p>對壓縮檔按<strong>滑鼠右鍵 →「全部解壓縮」</strong>→ 選一個好找的位置（例如「文件」）→ 解壓縮。</p>
+      <div class="warn"><strong>不要直接在壓縮檔裡面點開檔案</strong>，那樣安裝工具會找不到其他檔案。一定要先解壓縮。</div>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">2</span><h3>解壓後會看到這些</h3></div>
+      <div class="filetree"><b>1_先看這裡_連線資料與步驟.txt</b>   ← 你的專屬連線資料（手機和 OBS 要填的內容都在這裡）
+<b>2_安裝或更新.bat</b>                 ← 安裝工具，第一次安裝和以後更新都用它
+<b>程式檔（不用開）\</b>                ← 安裝用的程式，不用打開也不用動</div>
+      <p style="margin-top:8px;">檔名前面的數字就是順序：先看 1，再執行 2。</p>
+      <div class="warn"><strong>「1_先看這裡」裡面有你的推流密碼，只給你自己用。</strong>不要貼到聊天室、Discord 或給別人看，外洩了要請管理員重新產生。</div>
+    </div>
+  </div>
 </div>
 
 <!-- Step 1 OBS 準備 -->
-<div class="section">
-  <div class="section-title"><span class="step-num">1</span> 先準備 OBS（只要做一次）</div>
+<div class="section" id="obs">
+  <div class="section-title"><span class="step-num">1</span> 準備 OBS（只要做一次）</div>
+  <p class="what">OBS 是把畫面推上 Twitch 的免費軟體。這一步先把它設定好，後面的安裝工具會用到。</p>
   <div class="steps">
     <div class="step">
       <div class="step-header"><span class="mini-num">1</span><h3>安裝 OBS</h3></div>
-      <p>沒有 OBS 的話，先到 <strong>obsproject.com</strong> 下載安裝免費版。</p>
+      <p>還沒有 OBS 的話，到 <strong>obsproject.com</strong> 下載 Windows 版安裝。已經有就跳過。</p>
     </div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">2</span><h3>開啟 WebSocket（讓自動切換工具可以控制 OBS）</h3></div>
-      <p>OBS 上方選單 → <strong>工具</strong> → <strong>WebSocket 伺服器設定</strong> → 勾選「<strong>啟用 WebSocket 伺服器</strong>」→ 設定一組密碼並記下來（Step 2 安裝工具會問）→ 按「確定」。</p>
+      <div class="step-header"><span class="mini-num">2</span><h3>開啟 WebSocket，並設一組密碼</h3></div>
+      <p class="what">WebSocket 是讓「自動切換畫面的程式」可以遙控 OBS 的開關。沒開的話，訊號斷掉時 OBS 不會自動切畫面。</p>
+      <ol>
+        <li>OBS 最上方選單點「<strong>工具</strong>」→「<strong>WebSocket 伺服器設定</strong>」。</li>
+        <li>勾選「<strong>啟用 WebSocket 伺服器</strong>」。</li>
+        <li>勾選「啟用驗證」，在「伺服器密碼」設一組密碼（或按「產生密碼」）。</li>
+        <li>按「<strong>顯示連線資訊</strong>」可以看到密碼，<strong>先記下來</strong>，步驟 2 會用到。</li>
+        <li>按「確定」。</li>
+      </ol>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">3</span><h3>建立三個場景</h3></div>
-      <p>在 OBS 左下角「<strong>場景</strong>」按 <strong>＋</strong> 新增三個，<strong>名稱要完全一樣（包含大小寫）</strong>：</p>
+      <p class="what">「場景」就像不同的畫面版面。訊號好的時候顯示手機畫面，訊號差或斷線時自動換成別的畫面，讓觀眾知道發生什麼事。</p>
+      <p>在 OBS 左下角的「<strong>場景</strong>」區塊，按下面的 <strong>＋</strong>，新增三個場景。<strong>名稱要一模一樣，大小寫也要對</strong>：</p>
       <div class="scenes">
-        <div class="scene-card good"><div class="dot"></div><div class="scene-name">IRL</div><div class="scene-desc">訊號正常時的主畫面</div></div>
-        <div class="scene-card low"><div class="dot"></div><div class="scene-name">lowB</div><div class="scene-desc">訊號變差時自動切換</div></div>
-        <div class="scene-card bad"><div class="dot"></div><div class="scene-name">BRB</div><div class="scene-desc">完全斷線時自動切換</div></div>
+        <div class="scene-card good"><div class="dot"></div><div class="scene-name">IRL</div><div class="scene-desc">訊號正常：顯示手機畫面</div></div>
+        <div class="scene-card low"><div class="dot"></div><div class="scene-name">lowB</div><div class="scene-desc">訊號變差時自動切過來</div></div>
+        <div class="scene-card bad"><div class="dot"></div><div class="scene-name">BRB</div><div class="scene-desc">斷線時自動切過來</div></div>
       </div>
-      <p>場景裡要放的東西，等 Step 3 再加。</p>
+      <p>場景裡面要放的東西，等步驟 3 再加，現在先建空的就好。</p>
     </div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">4</span><h3>連結 Twitch</h3></div>
-      <p>OBS 上方選單 → <strong>設定</strong> → <strong>串流</strong> → 服務選 <strong>Twitch</strong> → 「<strong>連結帳號</strong>」→ 登入你的 Twitch 並授權。</p>
+      <div class="step-header"><span class="mini-num">4</span><h3>連結你的 Twitch</h3></div>
+      <p>OBS 選單「<strong>檔案 → 設定</strong>」→ 左邊「<strong>串流</strong>」→ 服務選 <strong>Twitch</strong> →「<strong>連結帳號</strong>」→ 在跳出的視窗登入你的 Twitch 並按授權 → 回到 OBS 按「確定」。</p>
     </div>
   </div>
 </div>
 
 <!-- Step 2 安裝工具 -->
-<div class="section">
-  <div class="section-title"><span class="step-num">2</span> 跑安裝工具（只要做一次）</div>
-  <p>把壓縮包按右鍵「<strong>全部解壓縮</strong>」（不要在壓縮檔裡直接點開），雙擊 <code>install_noalbs.bat</code>，依照提示輸入：</p>
-  <div class="table-wrap"><table>
-    <tr><th>工具詢問</th><th>填什麼</th></tr>
-    <tr><td>Twitch ID</td><td>你的 Twitch 英文帳號</td></tr>
-    <tr><td>Bot Token</td><td>工具會幫你開網頁，確認已用<strong>你自己的 Twitch 帳號</strong>登入後按 Connect，複製 <code>oauth:</code> 開頭那串貼回來（不需要另外建機器人帳號）</td></tr>
-    <tr><td>OBS WebSocket 密碼</td><td>Step 1 設定的那組密碼</td></tr>
-    <tr><td>場景名稱</td><td>直接按 Enter 使用預設（IRL / lowB / BRB）</td></tr>
-  </table></div>
-  <div class="tip">伺服器會自動套用你的連線資料，「本機中繼」也會自動下載安裝，不用另外設定。</div>
-  <div class="tip">完成後會打開安裝資料夾（<code>NOALBS_你的ID</code>），裡面的 <strong><code>直播輔助.bat</code></strong> 是之後每次直播唯一要用的工具。</div>
-  <div class="tip"><strong>以前裝過的人：</strong>用新壓縮包再跑一次，看到「偵測到已安裝」時選 <strong>1. 更新設定</strong>，Token 和密碼都會沿用。</div>
+<div class="section" id="install">
+  <div class="section-title"><span class="step-num">2</span> 執行安裝工具（只要做一次）</div>
+  <p class="what">安裝工具會幫你把「自動切換畫面的程式（NOALBS）」、BRB 畫面和「本機中繼」都裝好，並自動填好伺服器設定。</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-header"><span class="mini-num">1</span><h3>雙擊「2_安裝或更新.bat」</h3></div>
+      <p>會跳出一個黑色視窗，照畫面問題依序輸入：</p>
+      <div class="table-wrap"><table>
+        <tr><th>畫面會問</th><th>你要填什麼</th></tr>
+        <tr><td>Twitch ID</td><td>你的 Twitch 英文帳號（網址 twitch.tv/後面那段）</td></tr>
+        <tr><td>Bot Token</td><td>工具會自動開一個網頁。確認網頁上登入的是<strong>你自己的 Twitch 帳號</strong> → 按 <strong>Connect</strong> → 複製 <code>oauth:</code> 開頭那一整串 → 回到黑色視窗按右鍵貼上 → Enter。<br>這是讓程式用你的帳號在聊天室回應指令，不需要另外申請機器人帳號。</td></tr>
+        <tr><td>OBS WebSocket 密碼</td><td>步驟 1 記下來的那組密碼（在黑色視窗按滑鼠右鍵就是貼上）。</td></tr>
+        <tr><td>場景名稱</td><td>直接按 Enter 三次，使用預設的 IRL / lowB / BRB</td></tr>
+      </table></div>
+      <div class="tip"><strong>Windows 跳出「Windows 已保護您的電腦」：</strong>按「其他資訊」→「仍要執行」。這是因為檔案是從網路下載的。</div>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">2</span><h3>等它自動下載與安裝</h3></div>
+      <p>工具會自動下載 NOALBS 和本機中繼（需要網路，約 1～3 分鐘）。</p>
+      <div class="expect"><strong>你會看到：</strong>畫面出現「完成！」，自動打開安裝資料夾和這個教學網頁，並且<strong>桌面多了一個「IRL 直播輔助」捷徑</strong>。以後每次直播都用這個捷徑。</div>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">3</span><h3>以前裝過、或管理員給了新的壓縮包</h3></div>
+      <p>一樣解壓縮後雙擊「2_安裝或更新.bat」。看到「<strong>偵測到已安裝</strong>」時輸入 <strong>1（更新設定）</strong>，Token 和 OBS 密碼都會沿用，不用重打。</p>
+    </div>
+  </div>
 </div>
 
 <!-- Step 3 OBS 來源 -->
-<div class="section">
+<div class="section" id="sources">
   <div class="section-title"><span class="step-num">3</span> 在 OBS 加入畫面來源</div>
+  <p class="what">「來源」就是場景裡顯示的東西（手機畫面、網頁、圖片）。加來源的方法：先在左下角點選場景，再到旁邊的「<strong>來源</strong>」區塊按 <strong>＋</strong>。</p>
   <div class="steps">
     <div class="step">
-      <div class="step-header"><span class="mini-num">1</span><h3>IRL 場景：手機畫面（必要）</h3></div>
-      <p>點選 <strong>IRL</strong> 場景 → 「來源」按 <strong>＋</strong> → <strong>媒體來源</strong> → 取消勾選「<strong>本機檔案</strong>」，然後設定：</p>
+      <div class="step-header"><span class="mini-num">1</span><h3>IRL 場景：加入手機畫面（必要）</h3></div>
+      <ol>
+        <li>點選左下角的 <strong>IRL</strong> 場景。</li>
+        <li>「來源」按 <strong>＋</strong> → 選「<strong>媒體來源</strong>」→ 名稱打「手機畫面」→ 確定。</li>
+        <li>在設定視窗裡，<strong>取消勾選「本機檔案」</strong>，下面會出現「輸入」欄位。</li>
+        <li>依下表填寫後按「確定」。</li>
+      </ol>
       <div class="table-wrap"><table>
         <tr><th>欄位</th><th>填什麼</th></tr>
-        <tr><td><strong>輸入</strong></td><td><span class="url">srt://127.0.0.1:18890?streamid=read:你的TwitchID</span>（連線資料文字檔第二段有你的完整網址）</td></tr>
+        <tr><td><strong>輸入</strong></td><td><span class="url">srt://127.0.0.1:18890?streamid=read:你的TwitchID</span>直接從「1_先看這裡」步驟 3 複製你的那一行最準。</td></tr>
         <tr><td><strong>輸入格式</strong></td><td><code>mpegts</code></td></tr>
         <tr><td><strong>重新連線延遲</strong></td><td><code>3</code>（秒）</td></tr>
       </table></div>
-      <div class="warn"><strong>要先開「直播輔助.bat」選 1，OBS 才會有畫面。</strong>畫面是從你電腦上的本機中繼來的，沒開就會是黑的。</div>
+      <p class="what">127.0.0.1 的意思是「這台電腦自己」：畫面會先從雲端送到你電腦上的本機中繼，OBS 再從本機拿。所以網址裡不用放密碼。</p>
+      <div class="warn"><strong>現在 OBS 是黑畫面是正常的。</strong>要等「IRL 直播輔助」選 1 啟動、手機也開始推流後，才會有畫面（步驟 5 會測試）。</div>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">2</span><h3>BRB 場景：斷線時播放的剪輯畫面</h3></div>
-      <p>點選 <strong>BRB</strong> 場景 → 「來源」按 <strong>＋</strong> → <strong>瀏覽器</strong>：</p>
-      <span class="url">http://localhost:8080/brb-clips.html</span>
-      <p>寬度 <code>1920</code>、高度 <code>1080</code>。建議勾選「<strong>不顯示時關閉來源</strong>」，比較省電腦資源。</p>
+      <ol>
+        <li>點選 <strong>BRB</strong> 場景 →「來源」按 <strong>＋</strong> → 選「<strong>瀏覽器</strong>」→ 名稱打「BRB 剪輯」→ 確定。</li>
+        <li>URL 填：<span class="url">http://localhost:8080/brb-clips.html</span></li>
+        <li>寬度 <code>1920</code>、高度 <code>1080</code>。</li>
+        <li>建議勾選「<strong>來源不可見時關閉</strong>」（比較省電腦資源）→ 確定。</li>
+      </ol>
+      <p class="what">斷線時會自動播放你 Twitch 頻道的精華剪輯，讓觀眾不會只看到黑畫面。</p>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">3</span><h3>IRL 場景：網速小標籤（可選）</h3></div>
-      <p>在 IRL 場景再加一個「<strong>瀏覽器</strong>」來源，顯示即時網速：</p>
-      <span class="url">http://localhost:8080/bitrate.html</span>
-      <p>寬度 <code>1920</code>、高度 <code>1080</code>，背景是透明的，預設在右上角；網址後面加 <code>?pos=tl</code>（左上）、<code>?pos=bl</code>（左下）、<code>?pos=br</code>（右下）可以換位置。綠色正常、黃色偏低、紅色斷線。</p>
+      <ol>
+        <li>點選 <strong>IRL</strong> 場景 →「來源」按 <strong>＋</strong> → 選「<strong>瀏覽器</strong>」→ 名稱打「網速」。</li>
+        <li>URL 填：<span class="url">http://localhost:8080/bitrate.html</span></li>
+        <li><strong>寬度 <code>1920</code>、高度 <code>1080</code></strong>（一定要設這麼大，背景是透明的，不會擋到畫面）→ 確定。</li>
+        <li>在預覽畫面上把這個來源拉滿整個畫面（或對它按右鍵 →「變形」→「符合畫面大小」）。</li>
+      </ol>
+      <p>標籤預設在右上角。想換位置就把網址改成：左上 <code>bitrate.html?pos=tl</code>、左下 <code>?pos=bl</code>、右下 <code>?pos=br</code>；想縮小加 <code>&amp;scale=0.8</code>。</p>
+      <p class="what">顏色意思：綠色＝正常、黃色閃＝網速偏低、紅色閃＝訊號中斷。</p>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">4</span><h3>lowB 場景</h3></div>
-      <p>自由放，例如寫著「訊號不佳，請稍候」的圖片或文字。</p>
+      <p>自由放，例如一張寫著「訊號不佳，請稍候」的圖片或文字（來源選「圖片」或「文字」）。也可以把 IRL 的手機畫面複製過來，再加一行提示文字。</p>
     </div>
   </div>
 </div>
 
 <!-- Step 4 手機 -->
-<div class="section">
-  <div class="section-title"><span class="step-num">4</span> 手機推流 App 設定</div>
-  <div class="warn"><strong>Stream ID 請整串複製連線資料文字檔裡的內容，不要自己修改。</strong>少了推流帳號或密鑰的部分會連不上。</div>
+<div class="section" id="phone">
+  <div class="section-title"><span class="step-num">4</span> 設定手機推流 App</div>
+  <p class="what">手機 App 負責把拍到的畫面送到雲端中繼站。預設使用 <strong>SRTLA</strong>，可以同時用多條網路；只有一條網路時也能正常使用。</p>
+  <div class="warn"><strong>Stream ID 那一長串請從「1_先看這裡」完整複製貼上，不要自己打或修改。</strong>少一個字就會連不上。建議用 LINE 傳給自己的手機再複製（傳完記得刪掉訊息）。</div>
   <div class="steps" style="margin-top:14px;">
 
     <div class="step">
       <div class="step-header"><span class="mini-num">A</span><h3>iPhone — Moblin（App Store 免費）</h3></div>
       <ol>
-        <li>點畫面上的 <strong>齒輪 ⚙️</strong> → <strong>Streams</strong> → 右上角 <strong>＋</strong> 新增一組。</li>
-        <li>依下表填寫：</li>
+        <li>打開 Moblin，點畫面上的 <strong>齒輪 ⚙️</strong> →「<strong>Streams</strong>」→ 右上角 <strong>＋</strong> 新增一組，名稱隨便取（例如 flycat）。</li>
+        <li>點進剛建立的設定，依下表填寫：</li>
       </ol>
       <div class="table-wrap"><table>
         <tr><th>欄位</th><th>填什麼</th></tr>
-        <tr><td><strong>Name</strong></td><td>隨便取，例如 <code>flycat</code></td></tr>
-        <tr><td><strong>Protocol</strong></td><td><strong>SRT(LA)</strong></td></tr>
         <tr><td><strong>URL</strong></td><td><span class="url">srtla://flycatirl.ddnsgeek.com:5000</span></td></tr>
-        <tr><td><strong>Stream ID</strong></td><td>連線資料文字檔裡 <code>publish:</code> 開頭那整串</td></tr>
-        <tr><td><strong>Latency</strong></td><td><code>2000</code>～<code>2500</code></td></tr>
+        <tr><td><strong>Stream ID</strong></td><td>「1_先看這裡」裡 <code>publish:</code> 開頭的那一整串</td></tr>
+        <tr><td><strong>Latency（延遲）</strong></td><td><code>2000</code>～<code>2500</code></td></tr>
       </table></div>
       <ol start="3">
-        <li>⚙️ → <strong>Camera → Video</strong>：影像編碼選 <strong>H264</strong>、Resolution <code>1080p</code>、FPS <code>30</code>、Bitrate <code>4000 kbps</code>（網路差就改 <code>720p</code>、<code>2500 kbps</code>）。</li>
-        <li>開啟 <strong>Background streaming</strong>，螢幕關掉或切 App 時推流不會中斷。</li>
-        <li><strong>同時開著 Wi-Fi 和行動網路</strong>，SRTLA 才能把多條網路一起用。</li>
-        <li>回主畫面按推流按鈕開始。</li>
+        <li>影像設定：編碼選 <strong>H.264</strong>、解析度 <code>1080p</code>、FPS <code>30</code>、位元率 <code>4000 kbps</code>。網路常常不好的話改 <code>720p</code>、<code>2500 kbps</code>。</li>
+        <li>開啟「<strong>Background streaming</strong>」：螢幕關掉或切到別的 App 時，推流不會中斷。</li>
+        <li><strong>手機同時開著 Wi-Fi 和行動網路</strong>，SRTLA 才能把兩條網路一起用。</li>
+        <li>回到 Streams 清單，確認選的是這一組 → 回主畫面按推流按鈕開始。</li>
       </ol>
     </div>
 
     <div class="step">
       <div class="step-header"><span class="mini-num">B</span><h3>Android — IRL Pro（Google Play 免費）</h3></div>
       <ol>
-        <li>點左上角 <strong>齒輪 ⚙</strong> → <strong>Connections</strong> → 右上角 <strong>New connection</strong>。</li>
-        <li>連線類型選 <strong>SRTLA</strong>（或 Bonding），依下表填寫：</li>
+        <li>打開 IRL Pro，點左上角 <strong>齒輪 ⚙</strong> →「<strong>Connections</strong>」→ 右上角「<strong>New connection</strong>」。</li>
+        <li>連線類型選 <strong>SRTLA</strong>（有的版本叫 Bonding），依下表填寫：</li>
       </ol>
       <div class="table-wrap"><table>
         <tr><th>欄位</th><th>填什麼</th></tr>
         <tr><td><strong>Name</strong></td><td>隨便取，例如 <code>flycat</code></td></tr>
-        <tr><td><strong>URL</strong></td><td><span class="url">srtla://flycatirl.ddnsgeek.com:5000</span>（沒有 URL 欄位時：Host <code>flycatirl.ddnsgeek.com</code>、Port <code>5000</code>）</td></tr>
-        <tr><td><strong>streamid</strong></td><td>連線資料文字檔裡 <code>publish:</code> 開頭那整串</td></tr>
+        <tr><td><strong>URL</strong></td><td><span class="url">srtla://flycatirl.ddnsgeek.com:5000</span>沒有 URL 欄位時：Host 填 <code>flycatirl.ddnsgeek.com</code>、Port 填 <code>5000</code></td></tr>
+        <tr><td><strong>streamid</strong></td><td>「1_先看這裡」裡 <code>publish:</code> 開頭的那一整串</td></tr>
         <tr><td><strong>latency</strong></td><td><code>2000</code>～<code>2500</code></td></tr>
       </table></div>
       <ol start="3">
-        <li><strong>Video</strong>：編碼選 <strong>H264</strong>、<code>1920×1080</code>、FPS <code>30</code>、Bitrate <code>4000</code>、Keyframe <code>2</code>。</li>
-        <li>回 Connections 清單選取這組設定 → 主畫面按 <strong>Go Live</strong>。</li>
+        <li>「Video」區塊：編碼選 <strong>H264</strong>、<code>1920×1080</code>、FPS <code>30</code>、Bitrate <code>4000</code>、Keyframe <code>2</code>。</li>
+        <li>回到 Connections 清單，點這組設定前面的圓圈選取它 → 主畫面按 <strong>Go Live</strong>。</li>
       </ol>
-      <div class="tip">IRL Pro 的 SRTLA 還沒經過我們實測；如果連不上，先改用下面的一般 SRT。</div>
+      <div class="tip">IRL Pro 的 SRTLA 我們還沒實測過。如果連不上，先改用下面的「一般 SRT」，並告訴管理員。</div>
     </div>
 
     <div class="step">
-      <div class="step-header"><span class="mini-num">C</span><h3>備用：一般 SRT（App 不支援 SRTLA 或連不上時）</h3></div>
-      <p>協定選 <strong>SRT</strong>，網址改填下面這行，Stream ID 一樣：</p>
+      <div class="step-header"><span class="mini-num">C</span><h3>備用：一般 SRT（App 不支援 SRTLA，或 SRTLA 連不上時）</h3></div>
+      <p>協定選 <strong>SRT</strong>，網址改填下面這行，Stream ID 和延遲都一樣：</p>
       <span class="url">srt://flycatirl.ddnsgeek.com:5002</span>
-      <p>一般 SRT 只走一條網路，網路斷掉時推流也會中斷，所以建議優先用 SRTLA。</p>
+      <p class="what">一般 SRT 只走一條網路，那條網路斷掉推流就會中斷，所以能用 SRTLA 就優先用 SRTLA。</p>
     </div>
 
   </div>
-  <div class="tip"><strong>出現黑畫面或只有聲音：</strong>把手機影像編碼改成 H264 / AVC（H265 / HEVC 部分電腦 OBS 無法解碼）。</div>
+  <div class="tip"><strong>OBS 有聲音但黑畫面：</strong>幾乎都是手機用了 H265 / HEVC 編碼，改成 H264 / AVC 就好。</div>
 </div>
 
-<!-- Step 5 每次直播 -->
-<div class="section">
-  <div class="section-title"><span class="step-num">5</span> 每次直播的順序</div>
+<!-- Step 5 第一次測試 -->
+<div class="section" id="test">
+  <div class="section-title"><span class="step-num">5</span> 第一次測試（不用開台）</div>
+  <p class="what">設定完先測一次，確定每一段都通了再正式開台。</p>
   <div class="steps">
     <div class="step"><div class="step-header"><span class="mini-num">1</span><h3>開 OBS</h3></div></div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">2</span><h3>雙擊「直播輔助.bat」→ 選 1</h3></div>
-      <p>會一起啟動「本機中繼」、自動切換工具（NOALBS）和 BRB 畫面，全部在背景執行。</p>
+      <div class="step-header"><span class="mini-num">2</span><h3>雙擊桌面「IRL 直播輔助」→ 輸入 1 → Enter</h3></div>
+      <div class="expect"><strong>你會看到：</strong>「本機中繼已啟動」「BRB 已啟動」「NOALBS 已啟動」，下面接著顯示目前狀態。這時「本機中繼」會顯示「還沒收到畫面」，因為手機還沒推流。</div>
+      <div class="warn"><strong>這個黑色視窗不要關！</strong>直播時讓它開著，可以縮小到工作列。關掉它＝本機中繼、自動切換、BRB 全部停止，OBS 會沒畫面。</div>
     </div>
-    <div class="step"><div class="step-header"><span class="mini-num">3</span><h3>手機開始推流</h3></div><p>OBS 的 IRL 場景出現手機畫面就代表連線成功。</p></div>
-    <div class="step"><div class="step-header"><span class="mini-num">4</span><h3>聊天室打 <span class="cmd">!start</span> 開台</h3></div></div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">5</span><h3>結束直播</h3></div>
-      <p>聊天室打 <span class="cmd">!stop</span> → 手機停止推流 → 「直播輔助.bat」選 <strong>2</strong> 全部關閉 → 關 OBS。</p>
+      <div class="step-header"><span class="mini-num">3</span><h3>手機開始推流</h3></div>
+      <div class="expect"><strong>你會看到：</strong>幾秒內 OBS 的 IRL 場景出現手機畫面。在「IRL 直播輔助」輸入 3 查看狀態，會顯示「已收到手機畫面」。</div>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">4</span><h3>測試自動切換（可選）</h3></div>
+      <p>平常要開台後才會自動切換。想先測試：在「IRL 直播輔助」輸入 <strong>5</strong> 開啟測試模式 → 手機停止推流 → 幾秒後 OBS 應該自動切到 <strong>BRB</strong> → 手機再推流 → 自動切回 <strong>IRL</strong>。</p>
+      <div class="warn"><strong>測完記得再輸入 5 把測試模式關掉</strong>，選單上會顯示「目前：關閉」。</div>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">5</span><h3>結束測試</h3></div>
+      <p>手機停止推流 →「IRL 直播輔助」輸入 <strong>0</strong>（全部停止並關閉視窗）。</p>
     </div>
   </div>
 </div>
 
-<!-- 自動切換 -->
-<div class="section">
-  <div class="section-title">訊號好壞會自動切換場景</div>
-  <div class="table-wrap"><table>
-    <tr><th>訊號狀況</th><th>自動切到</th></tr>
-    <tr><td>訊號正常</td><td>IRL</td></tr>
-    <tr><td>訊號變差（低於 800 kbps）</td><td>lowB</td></tr>
-    <tr><td>訊號斷掉</td><td>BRB</td></tr>
-  </table></div>
-  <div class="tip">訊號恢復後會自動切回 IRL。<strong>自動切換只在 <span class="cmd">!start</span> 開台後才會動作。</strong></div>
-  <div class="tip"><strong>開台前想先測試：</strong>「直播輔助.bat」選 <strong>5</strong> 打開測試模式，沒開台也會自動切換；測完記得再選 5 關掉。</div>
+<!-- 每次直播 -->
+<div class="section" id="live">
+  <div class="section-title">每次直播的順序</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-header"><span class="mini-num">▶</span><h3>開台</h3></div>
+      <ol>
+        <li>開 OBS。</li>
+        <li>雙擊桌面「<strong>IRL 直播輔助</strong>」→ 輸入 <strong>1</strong>。<strong>視窗保持開著</strong>（可以縮小）。</li>
+        <li>手機開始推流，確認 OBS 有畫面。</li>
+        <li>在 Twitch 聊天室打 <span class="cmd">!start</span>，程式會幫你開始直播。</li>
+      </ol>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">■</span><h3>關台</h3></div>
+      <ol>
+        <li>聊天室打 <span class="cmd">!stop</span> 停止直播。</li>
+        <li>手機停止推流。</li>
+        <li>「IRL 直播輔助」輸入 <strong>0</strong>（或直接關掉視窗），全部會一起停止。</li>
+        <li>關 OBS。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="tip"><strong>「IRL 直播輔助」選單說明：</strong>1 啟動｜2 停止（視窗不關，可以再按 1）｜3 查看狀態｜4 改 OBS WebSocket 密碼｜5 測試模式開關｜0 全部停止並關閉視窗。每個選項做完都會回到選單。</div>
 </div>
 
-<!-- 聊天室指令 -->
-<div class="section">
-  <div class="section-title">聊天室指令（台主與管理員可用）</div>
+<!-- 自動切換 -->
+<div class="section" id="auto">
+  <div class="section-title">自動切換畫面與聊天室指令</div>
+  <div class="table-wrap"><table>
+    <tr><th>訊號狀況</th><th>OBS 自動切到</th></tr>
+    <tr><td>訊號正常</td><td>IRL（手機畫面）</td></tr>
+    <tr><td>訊號變差（低於 800 kbps）</td><td>lowB</td></tr>
+    <tr><td>訊號斷掉</td><td>BRB（播放剪輯）</td></tr>
+  </table></div>
+  <div class="tip">訊號恢復後會自動切回 IRL。<strong>自動切換只在 <span class="cmd">!start</span> 開台之後才會動作</strong>，開台前想測試請用測試模式（選單 5）。</div>
+  <p style="margin-top:14px;">聊天室指令（只有台主本人和聊天室管理員 Mod 可以用）：</p>
   <div class="table-wrap"><table>
     <tr><th>指令</th><th>效果</th></tr>
     <tr><td><span class="cmd">!start</span></td><td>開始直播</td></tr>
     <tr><td><span class="cmd">!stop</span></td><td>停止直播</td></tr>
-    <tr><td><span class="cmd">!ss IRL</span></td><td>手動切回正常畫面</td></tr>
-    <tr><td><span class="cmd">!ss BRB</span></td><td>手動切到等待畫面</td></tr>
+    <tr><td><span class="cmd">!ss IRL</span></td><td>手動切回手機畫面</td></tr>
+    <tr><td><span class="cmd">!ss BRB</span></td><td>手動切到等待畫面（例如上廁所）</td></tr>
     <tr><td><span class="cmd">!b</span></td><td>查詢目前網速</td></tr>
-    <tr><td><span class="cmd">!f</span></td><td>畫面卡住時重新整理媒體來源</td></tr>
+    <tr><td><span class="cmd">!f</span></td><td>手機畫面卡住時，重新整理 OBS 的手機畫面來源</td></tr>
   </table></div>
 </div>
 
 <!-- 出問題 -->
-<div class="section">
-  <div class="section-title">出問題時怎麼看</div>
-  <p>雙擊「直播輔助.bat」選 <strong>3 查看目前狀態</strong>：</p>
+<div class="section" id="trouble">
+  <div class="section-title">出問題時怎麼辦</div>
+  <p>先在「IRL 直播輔助」輸入 <strong>3 查看目前狀態</strong>，照下表處理：</p>
   <div class="table-wrap"><table>
-    <tr><th>顯示</th><th>代表</th><th>怎麼辦</th></tr>
-    <tr><td>本機中繼：未執行</td><td>還沒開直播輔助</td><td>選 1 啟動</td></tr>
-    <tr><td>本機中繼：執行中，還沒收到畫面</td><td>手機沒在推流，或雲端那段有問題</td><td>檢查手機推流狀態；還是不行請聯絡管理員</td></tr>
-    <tr><td>本機中繼：已收到手機畫面，但 OBS 是黑的</td><td>OBS 設定或手機編碼問題</td><td>確認 OBS 網址（Step 3），手機改 H264</td></tr>
-    <tr><td>NOALBS 或 BRB：未執行</td><td>沒啟動</td><td>選 1 啟動</td></tr>
+    <tr><th>狀態顯示</th><th>代表什麼</th><th>怎麼做</th></tr>
+    <tr><td>本機中繼：未執行</td><td>還沒啟動</td><td>輸入 1 啟動</td></tr>
+    <tr><td>本機中繼：執行中，還沒收到畫面</td><td>手機沒在推流，或手機到雲端那段有問題</td><td>看手機 App 是否顯示已連線；檢查網址和 Stream ID；還是不行請聯絡管理員</td></tr>
+    <tr><td>本機中繼：已收到手機畫面，但 OBS 是黑的</td><td>OBS 的設定或手機編碼問題</td><td>檢查步驟 3 的 OBS 網址；手機改 H264；在聊天室打 <span class="cmd">!f</span></td></tr>
+    <tr><td>NOALBS 或 BRB：未執行</td><td>還沒啟動</td><td>輸入 1 啟動</td></tr>
   </table></div>
-  <div class="tip">出現紅字錯誤時，把畫面截圖，連同安裝資料夾裡的 <code>直播輔助.log</code> 傳給管理員。</div>
+
+  <details>
+    <summary>雙擊「IRL 直播輔助」後視窗一閃就不見</summary>
+    <p>請重新執行一次「2_安裝或更新.bat」選 1 更新設定。如果還是一樣，把安裝資料夾裡的「直播輔助.log」傳給管理員。</p>
+  </details>
+  <details>
+    <summary>畫面一直在 IRL 和 BRB 之間跳來跳去</summary>
+    <p>代表手機網路不穩。試試：手機同時開 Wi-Fi 和行動網路（SRTLA）、把位元率降到 2500、解析度改 720p、延遲調到 2500。</p>
+  </details>
+  <details>
+    <summary>網速小標籤沒出現</summary>
+    <p>確認瀏覽器來源的寬高是 1920×1080，並且有拉滿畫面；也要先在「IRL 直播輔助」輸入 1。只有小框的話標籤會被切掉。</p>
+  </details>
+  <details>
+    <summary>聊天室打 !start 沒反應</summary>
+    <p>確認「IRL 直播輔助」有開著（輸入 3 看 NOALBS 是否執行中）；確認 OBS 的 WebSocket 有開，密碼和安裝時填的一樣（不一樣可以在選單輸入 4 重新設定）。</p>
+  </details>
+  <div class="tip" style="margin-top:14px;">出現紅色錯誤訊息時，把整個畫面截圖，連同安裝資料夾裡的「<strong>直播輔助.log</strong>」一起傳給管理員。</div>
 </div>
 
 <footer>
