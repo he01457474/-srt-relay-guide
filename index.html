@@ -419,7 +419,9 @@
         <tr><th>欄位</th><th>填什麼</th></tr>
         <tr><td><strong>輸入</strong></td><td><span class="url" data-nocopy>srt://127.0.0.1:18890?streamid=read:你的台主代號</span>每個人不一樣：請從「1_先看這裡」步驟 3 <strong>整行複製</strong>你的那一行。</td></tr>
         <tr><td><strong>輸入格式</strong></td><td><code>mpegts</code></td></tr>
-        <tr><td><strong>重新連線延遲</strong></td><td><code>3</code>（秒）</td></tr>
+        <tr><td><strong>重連延遲</strong></td><td><code>3</code>（秒）</td></tr>
+        <tr><td><strong>當來源可使用時重新播放</strong></td><td><strong>取消勾選</strong>。勾著的話，每次切回 IRL 都會重新連線，畫面會慢一點出來、還可能灰一下。</td></tr>
+        <tr><td><strong>盡可能使用硬體解碼</strong></td><td>勾選（用顯示卡解碼，電腦比較不吃力）</td></tr>
       </table></div>
       <p class="what">127.0.0.1 的意思是「這台電腦自己」：畫面會先從雲端送到你電腦上的本機中繼，OBS 再從本機拿。所以網址裡不用放密碼。</p>
       <div class="warn"><strong>現在 OBS 是黑畫面是正常的。</strong>要等「直播輔助」選 1 啟動、手機也開始推流後，才會有畫面（步驟 5 會測試）。</div>
@@ -447,7 +449,7 @@
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">4</span><h3>lowB 場景</h3></div>
-      <p>自由放，例如一張寫著「訊號不佳，請稍候」的圖片或文字（來源選「圖片」或「文字」）。也可以把 IRL 的手機畫面複製過來，再加一行提示文字。</p>
+      <p>自由放，例如一張寫著「訊號不佳，請稍候」的圖片或文字（來源選「圖片」或「文字」）。也可以放手機畫面再加一行提示文字：在 IRL 場景的手機畫面上按右鍵「複製」，到 lowB 場景按右鍵「<strong>貼上（參考）</strong>」。不要用「貼上（複製）」，那樣會多開一條連線，切換時畫面比較慢出來。</p>
     </div>
   </div>
 </div>
@@ -486,7 +488,7 @@
         <tr><td>Start app with</td><td><code>Rear camera</code>（後鏡頭）</td></tr>
         <tr><td>FPS</td><td>維持 <code>System default</code>（就是 30）</td></tr>
         <tr><td>Bitrate matches resolution</td><td>維持<strong>開啟</strong>：App 自動選位元率，網路變差時自動往下降。</td></tr>
-        <tr><td>Keyframe frequency</td><td>維持 <code>2 sec</code></td></tr>
+        <tr><td>Keyframe frequency</td><td>選 <code>1 sec</code>：網路掉封包時畫面會出現灰色斑塊，要等下一張完整畫面才會恢復，間隔越短恢復越快。</td></tr>
         <tr><td>Format</td><td>維持 <code>Auto</code>（新手機會用 HEVC，同樣畫質比較省流量）。OBS 有聲音沒畫面時才改成 H.264。</td></tr>
         <tr><td>Adaptive bitrate streaming → Mode</td><td>維持 <code>Recommended</code></td></tr>
         <tr><td>Adaptive frame rate</td><td>維持關閉</td></tr>
@@ -511,6 +513,7 @@
         <li><strong>Stream ID</strong>：貼上 <code>publish:</code> 開頭的那一整串。</li>
         <li>延遲（Latency）：<code>2000</code>～<code>2500</code>。</li>
         <li>解析度 <code>1080p</code>、FPS <code>30</code>；手機的 Wi-Fi 和行動網路同時開著。</li>
+        <li>有「Key frame interval」（關鍵影格間隔）選項時設 <code>1</code> 秒，畫面出現灰色斑塊時恢復比較快。</li>
         <li>回主畫面，按 App 裡開始直播的按鈕，就是開始推流。</li>
       </ol>
     </div>
@@ -613,7 +616,7 @@
     <tr><td>網速偏低（預設低於 800 kbps，可在選 6 調整）</td><td>lowB</td></tr>
     <tr><td>訊號斷掉</td><td>BRB（播放剪輯）</td></tr>
   </table></div>
-  <div class="tip">訊號恢復後會自動切回 IRL。<strong>自動切換只在 <span class="cmd">!start</span> 開台之後才會動作</strong>，開台前想測試請用測試模式（選單 5）。</div>
+  <div class="tip">網速偏低或斷線要持續<strong>約 5 秒</strong>才會切換，避免網速一下下掉就切來切去；斷線後恢復會馬上切回 IRL，從 lowB 回 IRL 也是約 5 秒。<strong>自動切換只在 <span class="cmd">!start</span> 開台之後才會動作</strong>，開台前想測試請用測試模式（選單 5）。</div>
   <p style="margin-top:14px;">聊天室指令（只有台主本人和聊天室管理員 Mod 可以用）：</p>
   <div class="table-wrap"><table>
     <tr><th>指令</th><th>中文也可以打</th><th>效果</th></tr>
