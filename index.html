@@ -439,11 +439,10 @@
       <ol>
         <li>點選 <strong>IRL</strong> 場景 →「來源」按 <strong>＋</strong> → 選「<strong>瀏覽器</strong>」→ 名稱打「網速」。</li>
         <li>URL 填：<span class="url">http://localhost:8080/bitrate.html</span></li>
-        <li>寬度 <code>640</code>、高度 <code>128</code> → 確定。</li>
+        <li>寬度 <code>640</code>、高度 <code>128</code> → 確定（這只是起始大小，之後直接在 OBS 拉大小就好）。</li>
         <li>在預覽畫面上<strong>用滑鼠把標籤拖到想放的位置</strong>（例如右上角），<strong>拉紅框的角落調大小</strong>。可以放在畫面任何地方。</li>
       </ol>
       <p>標籤會填滿這個來源框，字一定在框裡面，放在角落或貼著邊也不會被推出去。建議往小拉，字比較清楚；網速數字變長變短，框的大小都不會變。</p>
-      <p>以前照舊說明設成 1920×1080 拉滿畫面的，不用改也能用，標籤照舊顯示在角落；想自由擺放時，再把寬高改成 640×128。</p>
       <p class="what">顏色意思：綠色＝正常；黃色慢慢閃＝網速偏低；紅色快閃＝訊號中斷；恢復時會亮一下綠光。</p>
     </div>
     <div class="step">
@@ -457,7 +456,7 @@
 <div class="section" id="phone">
   <div class="section-title"><span class="step-num">4</span> 設定手機推流 App</div>
   <p class="what">手機 App 負責把拍到的畫面送到雲端中繼站。預設使用 <strong>SRTLA</strong>，可以同時用多條網路；只有一條網路時也能正常使用。</p>
-  <div class="warn"><strong>網址和 streamid 請從「1_先看這裡」步驟 4 完整複製貼上，不要自己打或修改。</strong>少一個字就會連不上。建議用 LINE 傳給自己的手機再複製（傳完記得刪掉訊息）。</div>
+  <div class="warn"><strong>網址和 streamid 請從「1_先看這裡」步驟 4 完整複製貼上，不要自己打或修改。</strong>少一個字就會連不上。</div>
   <div class="steps" style="margin-top:14px;">
 
     <div class="step">
@@ -587,7 +586,7 @@
   <div class="table-wrap"><table>
     <tr><th>選項</th><th>做什麼</th><th>什麼時候生效</th></tr>
     <tr><td>1 BRB 剪輯頻道</td><td>斷線時播放哪個 Twitch 頻道的精華剪輯</td><td>下次切到 BRB 畫面時</td></tr>
-    <tr><td>2 BRB 剪輯音量</td><td>0%～100%</td><td>下次切到 BRB 畫面時</td></tr>
+    <tr><td>2 BRB 剪輯音量</td><td>0%～100%（預設 20%）</td><td>下次切到 BRB 畫面時</td></tr>
     <tr><td>3 網速偏低門檻</td><td>手機網速低於這個值，自動切到 lowB（預設 800 kbps）</td><td>自動切換正在跑時會自動重新啟動套用</td></tr>
     <tr><td>4 Twitch 帳號</td><td>重新授權、改用其他帳號在聊天室回覆（例如自己開的機器人帳號）、改回本人回覆，或換頻道（換成另一個台主帳號）</td><td>馬上（建議下播後再換）</td></tr>
     <tr><td>5 手動貼上 Token</td><td>備用方式，授權不能用時才用（大約 60 天要換一次）</td><td>馬上</td></tr>
@@ -617,14 +616,20 @@
   <div class="tip">訊號恢復後會自動切回 IRL。<strong>自動切換只在 <span class="cmd">!start</span> 開台之後才會動作</strong>，開台前想測試請用測試模式（選單 5）。</div>
   <p style="margin-top:14px;">聊天室指令（只有台主本人和聊天室管理員 Mod 可以用）：</p>
   <div class="table-wrap"><table>
-    <tr><th>指令</th><th>效果</th></tr>
-    <tr><td><span class="cmd">!start</span></td><td>開始直播</td></tr>
-    <tr><td><span class="cmd">!stop</span></td><td>停止直播</td></tr>
-    <tr><td><span class="cmd">!ss IRL</span></td><td>手動切回手機畫面</td></tr>
-    <tr><td><span class="cmd">!ss BRB</span></td><td>手動切到等待畫面（例如上廁所）</td></tr>
-    <tr><td><span class="cmd">!b</span></td><td>查詢目前網速，回覆像「網速（kbps）: 1446」</td></tr>
-    <tr><td><span class="cmd">!f</span></td><td>手機畫面卡住時，重新整理 OBS 的手機畫面來源</td></tr>
+    <tr><th>指令</th><th>中文也可以打</th><th>效果</th></tr>
+    <tr><td><span class="cmd">!start</span></td><td><span class="cmd">!開台</span></td><td>開始直播</td></tr>
+    <tr><td><span class="cmd">!stop</span></td><td><span class="cmd">!關台</span></td><td>停止直播</td></tr>
+    <tr><td><span class="cmd">!ss IRL</span></td><td><span class="cmd">!切換 IRL</span></td><td>手動切回手機畫面</td></tr>
+    <tr><td><span class="cmd">!ss BRB</span></td><td><span class="cmd">!切換 BRB</span></td><td>手動切到等待畫面（例如上廁所）</td></tr>
+    <tr><td><span class="cmd">!b</span></td><td><span class="cmd">!網速</span></td><td>查詢目前網速，回覆像「網速（kbps）: 1446」</td></tr>
+    <tr><td><span class="cmd">!f</span></td><td><span class="cmd">!修復</span></td><td>手機畫面卡住時，重新整理 OBS 的手機畫面來源</td></tr>
   </table></div>
+  <details>
+    <summary>想自己取指令名稱（可選）</summary>
+    <p>台主本人可以在聊天室替指令多取一個名字，例如打 <code>!alias 速度 bitrate</code>，之後打 <span class="cmd">!速度</span> 就跟 <span class="cmd">!b</span> 一樣。不要了就打 <code>!alias rem 速度</code>。</p>
+    <p>後面那個字要用原本的指令名稱：<code>start</code>（開台）、<code>stop</code>（關台）、<code>switch</code>（切換畫面）、<code>bitrate</code>（網速）、<code>fix</code>（重新整理畫面）。新名字用中文或<strong>小寫英文</strong>，大寫英文會認不到。</p>
+    <p>只能替現有的指令取別名，回覆的文字不能改。自己取的名字更新安裝包後會保留。</p>
+  </details>
 </div>
 
 <!-- 出問題 -->
