@@ -134,6 +134,7 @@
   code { background: #0d0f18; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; font-size: 0.85rem; word-break: break-all; }
   .url {
     display: block;
+    position: relative;
     background: #0d0f18;
     color: #7dd3fc;
     font-family: 'Consolas', monospace;
@@ -143,6 +144,14 @@
     margin: 6px 0;
     word-break: break-all;
   }
+  .url.has-copy { padding-right: 70px; }
+  .copy-btn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    background: #2a3a6a; color: #e0e7ff; border: 1px solid #4a5a9a; border-radius: 5px;
+    font-family: inherit; font-size: 0.8rem; padding: 3px 10px; cursor: pointer;
+  }
+  .copy-btn:hover { background: #34488a; }
+  .copy-btn.done { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
 
   .scenes { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
   .scene-card {
@@ -232,7 +241,7 @@
     <li><a href="#phone">步驟 4：設定手機推流 App</a></li>
     <li><a href="#test">步驟 5：第一次測試</a></li>
     <li><a href="#live">每次直播的順序</a></li>
-    <li><a href="#settings">調整設定（網速標籤、BRB、門檻）</a></li>
+    <li><a href="#settings">調整設定（BRB、門檻、Twitch 帳號）</a></li>
     <li><a href="#auto">自動切換畫面與聊天室指令</a></li>
     <li><a href="#trouble">出問題時怎麼辦</a></li>
   </ol>
@@ -251,6 +260,8 @@
     <tr><td><strong>本機中繼</strong></td><td>裝在你電腦上的小程式，從雲端中繼站接畫面交給 OBS。「直播輔助」會自動開關它。</td></tr>
     <tr><td><strong>SRTLA</strong></td><td>一種推流方式，可以讓手機同時用好幾條網路（例如行動網路加 Wi-Fi）一起送畫面，一條斷了其他條頂上。</td></tr>
     <tr><td><strong>BRB</strong></td><td>Be Right Back 的縮寫，「馬上回來」。斷線時顯示的畫面。</td></tr>
+    <tr><td><strong>Twitch 授權</strong></td><td>讓「直播輔助」用你的 Twitch 帳號在聊天室回應 <span class="cmd">!start</span> 等指令。安裝時在 Twitch 網頁按一次「授權」就好，之後程式會自己續期，不用複製任何密碼。</td></tr>
+    <tr><td><strong>台主代號</strong></td><td>管理員幫你取的名字（壓縮檔檔名開頭那段），只用來分辨是誰，不一定是你的 Twitch 帳號。</td></tr>
   </table></div>
 </div>
 
@@ -281,7 +292,7 @@
 <!-- 壓縮包 -->
 <div class="section" id="zip">
   <div class="section-title">先處理管理員給你的壓縮包</div>
-  <p>管理員會私訊給你一個壓縮檔，檔名像 <code>你的ID-irl-bundle.zip</code>。</p>
+  <p>管理員會私訊給你一個壓縮檔，檔名像 <code>台主代號-irl-bundle.zip</code>。</p>
   <div class="steps">
     <div class="step">
       <div class="step-header"><span class="mini-num">1</span><h3>先建一個專用資料夾</h3></div>
@@ -302,12 +313,14 @@
       <div class="filetree"><b>1_先看這裡_連線資料與步驟.txt</b>   ← 你的專屬連線資料（手機要填的網址和 streamid 都在這裡）
 <b>2_安裝或更新.bat</b>                 ← 安裝工具，第一次安裝和以後更新都用它
 <b>程式檔（不用開）\</b>                ← 安裝用的程式，不用打開也不用動</div>
-      <p style="margin-top:8px;">檔名前面的數字就是順序：先看 1，再執行 2。</p>
+      <p style="margin-top:8px;">檔名前面的數字就是順序：先看 1，再執行 2。安裝完會多出這兩個：</p>
+      <div class="filetree"><b>3_直播輔助.bat</b>                   ← 以後每次直播開這個
+<b>NOALBS_你的Twitch帳號\</b>           ← 裝好的程式（不用開；出問題時把裡面的「直播輔助.log」傳給管理員）</div>
       <div class="warn"><strong>「1_先看這裡」裡面有你的推流密碼，只給你自己用。</strong>不要貼到聊天室、Discord 或給別人看，外洩了要請管理員重新產生。</div>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">4</span><h3>以後管理員給新的壓縮包時</h3></div>
-      <p>一樣放進<strong>同一個資料夾</strong>解壓縮，遇到「要取代檔案嗎」選<strong>取代</strong>，再執行「2_安裝或更新.bat」。你的設定（Token、密碼、調整過的設定）都會保留。</p>
+      <p>一樣放進<strong>同一個資料夾</strong>解壓縮，遇到「要取代檔案嗎」選<strong>取代</strong>，再執行「2_安裝或更新.bat」。你的設定（Twitch 登入、OBS 密碼、調整過的設定）都會保留。</p>
     </div>
   </div>
 </div>
@@ -357,24 +370,33 @@
   <div class="steps">
     <div class="step">
       <div class="step-header"><span class="mini-num">1</span><h3>雙擊「2_安裝或更新.bat」</h3></div>
-      <p>會跳出一個黑色視窗。第一次安裝時，它會先問「<strong>確定是第一次安裝？</strong>」，輸入 <code>y</code> 按 Enter。接著照畫面問題依序輸入：</p>
+      <p>會跳出一個黑色視窗。第一次安裝時，它會先問「<strong>確定是第一次安裝？</strong>」，輸入 <code>y</code> 按 Enter。接著：</p>
       <div class="table-wrap"><table>
-        <tr><th>畫面會問</th><th>你要填什麼</th></tr>
-        <tr><td>Twitch ID</td><td>你的 Twitch 英文帳號（網址 twitch.tv/ 後面那段）</td></tr>
-        <tr><td>Token</td><td>工具會自動開一個網頁。確認網頁上登入的是<strong>你自己的 Twitch 帳號</strong> → 按 <strong>Connect</strong> → 複製 <code>oauth:</code> 開頭那一整串 → 回到黑色視窗按滑鼠右鍵貼上 → Enter。<br>這是讓程式用你的帳號在聊天室回應指令，不需要另外申請機器人帳號。</td></tr>
+        <tr><th>畫面會出現</th><th>你要做什麼</th></tr>
+        <tr><td>Twitch 授權頁（自動打開的網頁）</td><td>確認登入的是<strong>你自己直播的 Twitch 帳號</strong> → 按「<strong>授權</strong>」（Authorize）。網頁如果要你輸入代碼，就輸入黑色視窗上顯示的那組。<br>按完回到黑色視窗，它會自己繼續，並顯示「Twitch 授權完成：你的帳號」。<strong>不用打 Twitch ID，也不用複製任何東西。</strong></td></tr>
         <tr><td>OBS WebSocket 密碼</td><td>步驟 1 記下來的那組密碼（在黑色視窗按滑鼠右鍵就是貼上）。</td></tr>
         <tr><td>場景名稱</td><td>直接按 Enter 三次，使用預設的 IRL / lowB / BRB</td></tr>
       </table></div>
+      <details>
+        <summary>授權頁打不開、或一直授權失敗（備用方式）</summary>
+        <p>黑色視窗出現「輸入 r 再試一次、m 改用備用方式」時輸入 <code>m</code>，工具會打開另一個網頁：</p>
+        <ol>
+          <li>按「<strong>Sign in with Twitch</strong>」，用你自己直播的帳號登入並授權。</li>
+          <li>回到網頁按「<strong>Copy with oauth:</strong>」。</li>
+          <li>回到黑色視窗按滑鼠右鍵貼上 → Enter。</li>
+        </ol>
+        <p>備用方式拿到的 Token 大約 <strong>60 天</strong>會到期，到期前「直播輔助」會用黃字提醒，到時選 6 → 4 改回按授權（會自動續期）。</p>
+      </details>
       <div class="tip"><strong>Windows 跳出安全性警告：</strong>按「其他資訊」→「仍要執行」，或在警告視窗按「執行」。這是因為檔案是從網路下載的。</div>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">2</span><h3>等它自動下載與安裝</h3></div>
       <p>工具會自動下載 NOALBS 和本機中繼（需要網路，約 1～3 分鐘）。</p>
-      <div class="expect"><strong>你會看到：</strong>畫面出現「完成！」，並自動打開安裝資料夾 <code>NOALBS_你的ID</code>（在你建的專用資料夾裡）和這個教學網頁。資料夾裡的「<strong>直播輔助.bat</strong>」就是以後每次直播要開的程式。</div>
+      <div class="expect"><strong>你會看到：</strong>畫面出現「完成！」，並自動打開你的專用資料夾和這個教學網頁。資料夾裡多了「<strong>3_直播輔助.bat</strong>」，就是以後每次直播要開的程式。</div>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">3</span><h3>更新（管理員給了新的壓縮包）</h3></div>
-      <p>新包解壓縮到<strong>原本的資料夾</strong>覆蓋 → 雙擊「2_安裝或更新.bat」→ 看到「<strong>偵測到已安裝</strong>」時輸入 <strong>1（更新設定）</strong>。Token、OBS 密碼和你在「調整設定」改過的東西都會沿用，不用重打。</p>
+      <p>新包解壓縮到<strong>原本的資料夾</strong>覆蓋 → 雙擊「2_安裝或更新.bat」→ 看到「<strong>偵測到已安裝</strong>」時輸入 <strong>1（更新設定）</strong>。Twitch 登入、OBS 密碼和你在「調整設定」改過的東西都會沿用，不用重打。<br>以前是複製 Token 安裝的人，更新時會問要不要改成自動續期，輸入 <code>y</code> 再按一次授權就好（建議）。</p>
       <div class="warn">如果更新時出現「在這個資料夾沒有找到已安裝的直播輔助」，代表新包解壓到別的地方了。先按 Enter 取消，把新包改解壓到原本的資料夾再執行，避免電腦裡裝成兩份。</div>
     </div>
   </div>
@@ -395,7 +417,7 @@
       </ol>
       <div class="table-wrap"><table>
         <tr><th>欄位</th><th>填什麼</th></tr>
-        <tr><td><strong>輸入</strong></td><td><span class="url">srt://127.0.0.1:18890?streamid=read:你的TwitchID</span>直接從「1_先看這裡」步驟 3 複製你的那一行最準。</td></tr>
+        <tr><td><strong>輸入</strong></td><td><span class="url" data-nocopy>srt://127.0.0.1:18890?streamid=read:你的台主代號</span>每個人不一樣：請從「1_先看這裡」步驟 3 <strong>整行複製</strong>你的那一行。</td></tr>
         <tr><td><strong>輸入格式</strong></td><td><code>mpegts</code></td></tr>
         <tr><td><strong>重新連線延遲</strong></td><td><code>3</code>（秒）</td></tr>
       </table></div>
@@ -417,10 +439,11 @@
       <ol>
         <li>點選 <strong>IRL</strong> 場景 →「來源」按 <strong>＋</strong> → 選「<strong>瀏覽器</strong>」→ 名稱打「網速」。</li>
         <li>URL 填：<span class="url">http://localhost:8080/bitrate.html</span></li>
-        <li><strong>寬度 <code>1920</code>、高度 <code>1080</code></strong>（一定要設這麼大，背景是透明的，不會擋到畫面）→ 確定。</li>
-        <li>在預覽畫面上把這個來源拉滿整個畫面（或對它按右鍵 →「變形」→「符合畫面大小」）。</li>
+        <li>寬度 <code>640</code>、高度 <code>128</code> → 確定。</li>
+        <li>在預覽畫面上<strong>用滑鼠把標籤拖到想放的位置</strong>（例如右上角），<strong>拉紅框的角落調大小</strong>。可以放在畫面任何地方。</li>
       </ol>
-      <p>標籤預設在右上角。要換位置或大小，在「直播輔助」選 6 調整，OBS 這邊不用改。</p>
+      <p>標籤會填滿這個來源框，字一定在框裡面，放在角落或貼著邊也不會被推出去。建議往小拉，字比較清楚；網速數字變長變短，框的大小都不會變。</p>
+      <p>以前照舊說明設成 1920×1080 拉滿畫面的，不用改也能用，標籤照舊顯示在角落；想自由擺放時，再把寬高改成 640×128。</p>
       <p class="what">顏色意思：綠色＝正常；黃色慢慢閃＝網速偏低；紅色快閃＝訊號中斷；恢復時會亮一下綠光。</p>
     </div>
     <div class="step">
@@ -509,9 +532,9 @@
   <div class="steps">
     <div class="step"><div class="step-header"><span class="mini-num">1</span><h3>開 OBS</h3></div></div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">2</span><h3>開「直播輔助.bat」→ 輸入 1 → Enter</h3></div>
-      <p>在你的專用資料夾 → <code>NOALBS_你的ID</code> 裡，雙擊「<strong>直播輔助.bat</strong>」。</p>
-      <div class="expect"><strong>你會看到：</strong>「本機中繼已啟動」「BRB 已啟動」「NOALBS 已啟動」，下面接著顯示目前狀態。這時「本機中繼」會顯示「還沒收到畫面」，因為手機還沒開始推流。</div>
+      <div class="step-header"><span class="mini-num">2</span><h3>開「3_直播輔助.bat」→ 輸入 1 → Enter</h3></div>
+      <p>在你的專用資料夾裡，雙擊「<strong>3_直播輔助.bat</strong>」。</p>
+      <div class="expect"><strong>你會看到：</strong>「本機中繼已啟動」「BRB 已啟動」「Twitch 登入正常」「NOALBS 已啟動」，下面接著顯示目前狀態。這時「本機中繼」會顯示「還沒收到畫面」，因為手機還沒開始推流。</div>
       <div class="warn"><strong>這個黑色視窗不要關！</strong>直播時讓它開著，可以縮小到工作列。關掉它＝本機中繼、自動切換、BRB 全部停止，OBS 會沒畫面。</div>
     </div>
     <div class="step">
@@ -539,7 +562,7 @@
       <div class="step-header"><span class="mini-num">▶</span><h3>開台</h3></div>
       <ol>
         <li>開 OBS。</li>
-        <li>開「<strong>直播輔助.bat</strong>」→ 輸入 <strong>1</strong>。<strong>視窗保持開著</strong>（可以縮小）。</li>
+        <li>開「<strong>3_直播輔助.bat</strong>」→ 輸入 <strong>1</strong>。<strong>視窗保持開著</strong>（可以縮小）。</li>
         <li>手機 App 按開始推流，確認 OBS 有畫面。</li>
         <li>在 Twitch 聊天室打 <span class="cmd">!start</span>，程式會幫你開始直播，觀眾從這時開始看得到。</li>
       </ol>
@@ -560,15 +583,16 @@
 <!-- 調整設定 -->
 <div class="section" id="settings">
   <div class="section-title">調整設定（直播輔助選 6）</div>
-  <p>常用的設定都集中在這裡，不用去改 OBS 或任何檔案。之後更新台主包也不會被蓋掉。</p>
+  <p>常用的設定都集中在這裡，不用去改任何檔案。之後更新台主包也不會被蓋掉。網速標籤的位置和大小不在這裡，直接在 OBS 預覽畫面拖曳調整。</p>
   <div class="table-wrap"><table>
     <tr><th>選項</th><th>做什麼</th><th>什麼時候生效</th></tr>
-    <tr><td>1 網速標籤位置</td><td>左上／右上／左下／右下</td><td>約 1 秒內</td></tr>
-    <tr><td>2 網速標籤大小</td><td>50%～200%</td><td>約 1 秒內</td></tr>
-    <tr><td>3 BRB 剪輯頻道</td><td>斷線時播放哪個 Twitch 頻道的精華剪輯</td><td>下次切到 BRB 畫面時</td></tr>
-    <tr><td>4 BRB 剪輯音量</td><td>0%～100%</td><td>下次切到 BRB 畫面時</td></tr>
-    <tr><td>5 網速偏低門檻</td><td>手機網速低於這個值，自動切到 lowB（預設 800 kbps）</td><td>自動切換正在跑時會自動重新啟動套用</td></tr>
+    <tr><td>1 BRB 剪輯頻道</td><td>斷線時播放哪個 Twitch 頻道的精華剪輯</td><td>下次切到 BRB 畫面時</td></tr>
+    <tr><td>2 BRB 剪輯音量</td><td>0%～100%</td><td>下次切到 BRB 畫面時</td></tr>
+    <tr><td>3 網速偏低門檻</td><td>手機網速低於這個值，自動切到 lowB（預設 800 kbps）</td><td>自動切換正在跑時會自動重新啟動套用</td></tr>
+    <tr><td>4 Twitch 帳號</td><td>重新授權，或換成另一個 Twitch 帳號（按一次「授權」）</td><td>馬上（建議下播後再換）</td></tr>
+    <tr><td>5 手動貼上 Token</td><td>備用方式，授權不能用時才用（大約 60 天要換一次）</td><td>馬上</td></tr>
   </table></div>
+  <div class="tip"><strong>Twitch 登入會自己續期：</strong>每次打開「直播輔助」或選 1 時自動換新，<strong>直播中不會換，也不會重開任何程式</strong>。只要 30 天內開過一次「直播輔助」就不用管它；超過 30 天沒用、或改了 Twitch 密碼，選 1 時會自動打開授權頁，再按一次「授權」就好。</div>
 </div>
 
 <!-- 自動切換 -->
@@ -588,7 +612,7 @@
     <tr><td><span class="cmd">!stop</span></td><td>停止直播</td></tr>
     <tr><td><span class="cmd">!ss IRL</span></td><td>手動切回手機畫面</td></tr>
     <tr><td><span class="cmd">!ss BRB</span></td><td>手動切到等待畫面（例如上廁所）</td></tr>
-    <tr><td><span class="cmd">!b</span></td><td>查詢目前網速</td></tr>
+    <tr><td><span class="cmd">!b</span></td><td>查詢目前網速，回覆像「網速（kbps）: 1446」</td></tr>
     <tr><td><span class="cmd">!f</span></td><td>手機畫面卡住時，重新整理 OBS 的手機畫面來源</td></tr>
   </table></div>
 </div>
@@ -603,11 +627,15 @@
     <tr><td>本機中繼：執行中，還沒收到畫面</td><td>手機還沒開始推流，或手機連不上雲端中繼站</td><td>看手機 App 是否已按開始、是否顯示已連線；檢查網址和 streamid；還是不行請聯絡管理員</td></tr>
     <tr><td>本機中繼：已收到手機畫面，但 OBS 是黑的</td><td>OBS 的設定或手機影像格式問題</td><td>檢查步驟 3 的 OBS 網址；手機 Format 改 H.264；在聊天室打 <span class="cmd">!f</span></td></tr>
     <tr><td>NOALBS 或 BRB：未執行</td><td>還沒啟動</td><td>輸入 1 啟動</td></tr>
+    <tr><td>Twitch：你的帳號（自動續期，正常）</td><td>一切正常</td><td>不用做什麼</td></tr>
+    <tr><td>Twitch：聊天室登入失敗（黃字）</td><td>聊天室指令暫時不能用；自動切換、BRB 照常運作</td><td>下播後輸入 2 再輸入 1，會自動修好</td></tr>
+    <tr><td>Twitch：帳號不一致、Token 已失效（紅字）</td><td>登入的帳號不對，或 Token 被取消了</td><td>選 6 → 4 重新授權</td></tr>
+    <tr><td>Twitch：備用 Token，還剩幾天</td><td>用的是備用方式，不會自動續期</td><td>剩 7 天內會變黃字；選 6 → 4 改回按授權</td></tr>
   </table></div>
 
   <details>
-    <summary>雙擊「直播輔助.bat」後視窗一閃就不見</summary>
-    <p>請重新執行一次「2_安裝或更新.bat」選 1 更新設定。如果還是一樣，把安裝資料夾裡的「直播輔助.log」傳給管理員。</p>
+    <summary>雙擊「3_直播輔助.bat」後視窗一閃就不見</summary>
+    <p>請重新執行一次「2_安裝或更新.bat」選 1 更新設定。如果還是一樣，把「NOALBS_你的Twitch帳號」資料夾裡的「直播輔助.log」傳給管理員。</p>
   </details>
   <details>
     <summary>畫面一直在 IRL 和 BRB 之間跳來跳去</summary>
@@ -619,13 +647,13 @@
   </details>
   <details>
     <summary>網速小標籤沒出現</summary>
-    <p>確認瀏覽器來源的寬高是 1920×1080，並且有拉滿畫面；也要先在「直播輔助」輸入 1。只有小框的話標籤會被切掉。</p>
+    <p>先在「直播輔助」輸入 1。還是沒出現：確認瀏覽器來源的網址正確、來源前面的眼睛有打開，並且沒有被其他來源蓋住（在來源清單裡，越上面的越前面）。</p>
   </details>
   <details>
     <summary>聊天室打 !start 沒反應</summary>
-    <p>確認「直播輔助」有開著（輸入 3 看 NOALBS 是否執行中）；確認 OBS 的 WebSocket 有開，密碼和安裝時填的一樣（不一樣可以在選單輸入 4 重新設定）。</p>
+    <p>確認「直播輔助」有開著（輸入 3 看 NOALBS 是否執行中、Twitch 那一行是否正常）；確認 OBS 的 WebSocket 有開，密碼和安裝時填的一樣（不一樣可以在選單輸入 4 重新設定）。</p>
   </details>
-  <div class="tip" style="margin-top:14px;">出現紅色錯誤訊息時，把整個畫面截圖，連同安裝資料夾裡的「<strong>直播輔助.log</strong>」一起傳給管理員。</div>
+  <div class="tip" style="margin-top:14px;">出現紅色錯誤訊息時，把整個畫面截圖，連同「NOALBS_你的Twitch帳號」資料夾裡的「<strong>直播輔助.log</strong>」一起傳給管理員。</div>
 </div>
 
 <footer>
@@ -633,5 +661,36 @@
 </footer>
 
 </div>
+<script>
+// 網址旁的「複製」按鈕（每個人不一樣的網址不加，請從「1_先看這裡」複製）
+document.querySelectorAll('.url:not([data-nocopy])').forEach(function (el) {
+  var text = el.textContent.trim();
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-btn';
+  btn.textContent = '複製';
+  btn.addEventListener('click', function () {
+    function done() {
+      btn.textContent = '已複製';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = '複製'; btn.classList.remove('done'); }, 1500);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+  el.classList.add('has-copy');
+  el.appendChild(btn);
+});
+</script>
 </body>
 </html>
