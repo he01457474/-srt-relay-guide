@@ -49,6 +49,20 @@
   .flow-box .sub { color: #8b8fa8; font-size: 0.78rem; }
   .flow-box.highlight { border-color: #5b6cf8; background: #1e2240; }
   .flow-arrow { color: #5b6cf8; font-size: 1.5rem; }
+  /* 電腦版：流程圖固定排成一列，視窗變窄時方塊縮窄、文字在方塊內換行 */
+  @media (min-width: 601px) {
+    .flow { flex-wrap: nowrap; gap: 4px; padding: 22px 10px; }
+    .flow-box {
+      flex: 0 1 auto;
+      min-width: 0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 8px;
+    }
+    .flow-arrow { flex: none; }
+  }
 
   .section { margin-bottom: 44px; }
   .section > p { color: #c0c4d8; margin-bottom: 14px; }
