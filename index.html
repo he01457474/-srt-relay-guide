@@ -324,7 +324,7 @@
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">3</span><h3>解壓後會看到這些</h3></div>
-      <div class="filetree"><b>1_先看這裡_連線資料與步驟.txt</b>   ← 你的專屬連線資料（手機要填的網址和 streamid 都在這裡）
+      <div class="filetree"><b>1_先看這裡_連線資料與步驟.txt</b>   ← 你的專屬連線資料（手機要填的網址都在這裡）
 <b>2_安裝或更新.bat</b>                 ← 安裝工具，第一次安裝和以後更新都用它
 <b>程式檔（不用開）\</b>                ← 安裝用的程式，不用打開也不用動</div>
       <p style="margin-top:8px;">檔名前面的數字就是順序：先看 1，再執行 2。安裝完會多出這兩個：</p>
@@ -472,7 +472,7 @@
 <div class="section" id="phone">
   <div class="section-title"><span class="step-num">4</span> 設定手機推流 App</div>
   <p class="what">手機 App 負責把拍到的畫面送到雲端中繼站。預設使用 <strong>SRTLA</strong>，可以同時用多條網路；只有一條網路時也能正常使用。</p>
-  <div class="warn"><strong>網址和 streamid 請從「1_先看這裡」步驟 4 完整複製貼上，不要自己打或修改。</strong>少一個字就會連不上。</div>
+  <div class="warn"><strong>網址和 streamid 請從「1_先看這裡」步驟 4 完整複製貼上，不要自己打或修改。</strong>少一個字就會連不上。IRL Pro 和 Moblin 要貼的內容不一樣，請複製自己 App 那一段。</div>
   <div class="steps" style="margin-top:14px;">
 
     <div class="step">
@@ -520,21 +520,21 @@
 
     <div class="step">
       <div class="step-header"><span class="mini-num">B</span><h3>iPhone — Moblin（App Store 免費）</h3></div>
-      <div class="tip">管理員目前沒有 iPhone 可以實際驗證，下面是一般填法。連不上時請改用下面的「一般 SRT」，並告訴管理員。</div>
+      <div class="tip">Moblin <strong>只有一格 URL，沒有另外的 Stream ID 欄位</strong>，所以要貼已經合在一起的一整串。</div>
       <ol>
-        <li>打開 Moblin，進設定的 <strong>Streams</strong>，新增一組（名稱隨便取，例如 <code>IRL直播</code>）。</li>
-        <li><strong>URL</strong>：貼上「1_先看這裡」裡 <code>srtla://</code> 開頭的網址。</li>
-        <li><strong>Stream ID</strong>：貼上 <code>publish:</code> 開頭的那一整串。</li>
-        <li>延遲（Latency）：<code>2000</code>～<code>2500</code>。</li>
-        <li>解析度 <code>1080p</code>、FPS <code>30</code>；手機的 Wi-Fi 和行動網路同時開著。</li>
-        <li>有「Key frame interval」（關鍵影格間隔）選項時設 <code>1</code> 秒，畫面出現灰色斑塊時恢復比較快。</li>
+        <li>打開 Moblin，進 <strong>設定 → 串流</strong>，新增一組（名稱隨便取，例如 <code>IRL直播</code>），點進去。</li>
+        <li><strong>URL</strong>：貼上「1_先看這裡」裡「iPhone：Moblin」那一段的<strong>整串網址</strong>（<code>srtla://</code> 開頭，中間有 <code>?streamid=publish:</code>）。</li>
+        <li>找不到下面的設定時，先到「設定」打開 <strong>顯示所有設定</strong>。</li>
+        <li><strong>SRT(LA) → 延遲</strong>：<code>2000</code>～<code>2500</code>。</li>
+        <li><strong>影像</strong>：解析度 <code>1080p</code>、FPS <code>30</code>；<strong>關鍵訊框間隔</strong> 設 <code>1</code> 秒，畫面出現灰色斑塊時恢復比較快。</li>
+        <li>手機的 Wi-Fi 和行動網路同時開著。</li>
         <li>回主畫面，按 App 裡開始直播的按鈕，就是開始推流。</li>
       </ol>
     </div>
 
     <div class="step">
       <div class="step-header"><span class="mini-num">C</span><h3>備用：一般 SRT（App 不支援 SRTLA，或 SRTLA 連不上時）</h3></div>
-      <p>網址改用「1_先看這裡」裡 <code>srt://</code> 開頭的那一行（結尾是 <code>:5002</code>），streamid 和延遲都一樣。</p>
+      <p>網址改用「1_先看這裡」裡 <code>srt://</code> 開頭的那一行，延遲一樣。IRL Pro 的 streamid 不用改；Moblin 一樣要貼整串的那一行。</p>
       <p class="what">一般 SRT 只走一條網路，那條網路斷掉推流就會中斷，所以能用 SRTLA 就優先用 SRTLA。</p>
     </div>
 
