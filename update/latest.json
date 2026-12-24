@@ -1,14 +1,48 @@
 {
-    "version":  "20261224.1",
-    "publishedAt":  "2026-12-24T12:28:49+08:00",
+    "version":  "20261224.2",
+    "publishedAt":  "2026-12-24T14:44:04+08:00",
     "notes":  [
-                  "新增「4_更新或修復」：以後不用再跟管理員拿新的壓縮包",
-                  "可以自動建立 OBS 場景和來源",
+                  "直播輔助選 7 就能更新、修復，也可以退回上一版",
+                  "連不上說明網站時也能修復",
                   "程式當掉會自動重開",
                   "更新時保留你改過的設定"
               ],
-    "file":  "irl-update-20261224.1.zip",
-    "size":  61553,
-    "sha256":  "B6D49858276DA550FB973F3B1512496A47620132B18EB0475D495D8C49A0C10D",
-    "contentHash":  "D93505FC9F27DD439FBD5C928F124AE2CBEA96037CB5C9E2CF7946926D07ECE2"
+    "file":  "irl-update-20261224.2.zip",
+    "size":  61590,
+    "sha256":  "18E5FE8B4ACBA65BB702D4882D259D62A5DE3EF3D1B595FCC13E93AACA3D2B23",
+    "contentHash":  "DBF97152575812A4A965EE44235173F616983E253170934BA5B10E95C45BC3F7",
+    "files":  [
+                  {
+                      "name":  "install_noalbs_core.ps1",
+                      "sha256":  "3DAE46C567FD8B0D834B0A529F805A2B867589E93E4C7316521898DD35C067F4"
+                  },
+                  {
+                      "name":  "brb_server.ps1",
+                      "sha256":  "19F68292A527D7440A54912288F9E5D2AF53A7E4B19DF8DFAB535CB723295B87"
+                  },
+                  {
+                      "name":  "twitch_auth.ps1",
+                      "sha256":  "C6C1E956BB3D5ABD499B62A6C34C6F394E471AF439CD8DAD7298FFF08E0E0982"
+                  },
+                  {
+                      "name":  "token_keeper.ps1",
+                      "sha256":  "98B8F56CAA7500FE21A88A4BA653093F09494A160CF9EEB9682B0EA3E4168560"
+                  },
+                  {
+                      "name":  "irl_update.ps1",
+                      "sha256":  "3D762FB9FE145BF8B335C71E1DF5E8A6E377298AEC097D1C56DC09EC0A48199D"
+                  },
+                  {
+                      "name":  "brb-clips.html",
+                      "sha256":  "F8F9494C8FDFFFC9222961D714707CB4E68DC0EA62D60EFD9EA560F752569628"
+                  },
+                  {
+                      "name":  "bitrate.html",
+                      "sha256":  "5744B351BC7206C2E87A7A6F2221EFBB1821620A1292AD405B9AB3C07DAFEE94"
+                  },
+                  {
+                      "name":  "update-version.txt",
+                      "sha256":  "0E9F96C6A68D307711CD0F940DBDB7E80A8F4262AE3EA83274CED48F50119C83"
+                  }
+              ]
 }
