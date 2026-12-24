@@ -325,7 +325,8 @@
     <div class="step">
       <div class="step-header"><span class="mini-num">3</span><h3>解壓後會看到這些</h3></div>
       <div class="filetree"><b>1_先看這裡_連線資料與步驟.txt</b>   ← 你的專屬連線資料（手機要填的網址都在這裡）
-<b>2_安裝或更新.bat</b>                 ← 安裝工具，第一次安裝和以後更新都用它
+<b>2_安裝或更新.bat</b>                 ← 安裝工具，第一次安裝用它
+<b>4_更新或修復.bat</b>               ← 以後要更新、或程式怪怪的，開這個
 <b>程式檔（不用開）\</b>                ← 安裝用的程式，不用打開也不用動</div>
       <p style="margin-top:8px;">檔名前面的數字就是順序：先看 1，再執行 2。安裝完會多出這兩個：</p>
       <div class="filetree"><b>3_直播輔助.bat</b>                   ← 以後每次直播開這個
@@ -333,8 +334,9 @@
       <div class="warn"><strong>「1_先看這裡」裡面有你的推流密碼，只給你自己用。</strong>不要貼到聊天室、Discord 或給別人看，外洩了要請管理員重新產生。</div>
     </div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">4</span><h3>以後管理員給新的壓縮包時</h3></div>
-      <p>一樣放進<strong>同一個資料夾</strong>解壓縮，遇到「要取代檔案嗎」選<strong>取代</strong>，再執行「2_安裝或更新.bat」。你的設定（Twitch 登入、OBS 密碼、調整過的設定）都會保留。</p>
+      <div class="step-header"><span class="mini-num">4</span><h3>以後怎麼更新</h3></div>
+      <p>平常只要雙擊「<strong>4_更新或修復.bat</strong>」，不用再跟管理員拿新的壓縮包（做法在步驟 2 的「更新或修復」）。</p>
+      <p>只有換密鑰等情況，管理員才會再給你壓縮包。這時一樣放進<strong>同一個資料夾</strong>解壓縮，遇到「要取代檔案嗎」選<strong>取代</strong>，再執行「2_安裝或更新.bat」。你的設定（Twitch 登入、OBS 密碼、調整過的設定）都會保留。</p>
     </div>
   </div>
 </div>
@@ -369,6 +371,7 @@
         <div class="scene-card bad"><div class="dot"></div><div class="scene-name">BRB</div><div class="scene-desc">斷線時自動切過來</div></div>
       </div>
       <p>場景裡面要放的東西，等步驟 3 再加，現在先建空的就好。</p>
+      <div class="tip"><strong>不想自己建也可以：</strong>安裝工具最後會問要不要自動建立場景和來源，輸入 <code>y</code> 就會幫你做好（OBS 要開著）。這一步和步驟 3 都可以跳過。</div>
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">4</span><h3>連結你的 Twitch</h3></div>
@@ -390,6 +393,7 @@
         <tr><td>Twitch 授權頁（自動打開的網頁）</td><td>確認登入的是<strong>你自己直播的 Twitch 帳號</strong> → 按「<strong>授權</strong>」（Authorize）。網頁如果要你輸入代碼，就輸入黑色視窗上顯示的那組。<br>按完回到黑色視窗，它會自己繼續，並顯示「Twitch 授權完成：你的帳號」。<strong>不用打 Twitch ID，也不用複製任何東西。</strong></td></tr>
         <tr><td>OBS WebSocket 密碼</td><td>步驟 1 記下來的那組密碼（在黑色視窗按滑鼠右鍵就是貼上）。</td></tr>
         <tr><td>場景名稱</td><td>直接按 Enter 三次，使用預設的 IRL / lowB / BRB</td></tr>
+        <tr><td>自動建立 OBS 場景</td><td>OBS 開著，輸入 <code>y</code>。只會補上缺的場景和來源，你自己做好的不會動。想要網速小標籤，下一題也輸入 <code>y</code>。</td></tr>
       </table></div>
       <details>
         <summary>授權頁打不開、或一直授權失敗（備用方式）</summary>
@@ -405,11 +409,21 @@
     </div>
     <div class="step">
       <div class="step-header"><span class="mini-num">2</span><h3>等它自動下載與安裝</h3></div>
-      <p>工具會自動下載 NOALBS 和本機中繼（需要網路，約 1～3 分鐘）。之後拿到新的安裝包再執行一次，舊版 NOALBS 會自動換成新版，下載失敗就沿用原本的版本。</p>
+      <p>工具會自動下載 NOALBS 和本機中繼（需要網路，約 1～3 分鐘）。之後更新時舊版會自動換成新版，下載失敗就沿用原本的版本。</p>
       <div class="expect"><strong>你會看到：</strong>畫面出現「完成！」，並自動打開這個教學網頁。你的專用資料夾裡多了「<strong>3_直播輔助.bat</strong>」，就是以後每次直播要開的程式。</div>
     </div>
     <div class="step">
-      <div class="step-header"><span class="mini-num">3</span><h3>更新（管理員給了新的壓縮包）</h3></div>
+      <div class="step-header"><span class="mini-num">3</span><h3>更新或修復（以後都用這個）</h3></div>
+      <ol>
+        <li>先下播、手機停止推流，並關掉「直播輔助」視窗。</li>
+        <li>雙擊「<strong>4_更新或修復.bat</strong>」。有新版會列出更新內容，輸入 <code>y</code> 開始。</li>
+        <li>已經是最新版時會問要不要修復，輸入 <code>y</code> 會重新裝一次所有程式（打不開、缺檔案時用）。</li>
+      </ol>
+      <p>你的 Twitch 登入、OBS 密碼和調整過的設定都會保留。更新失敗會自動退回原本的版本。</p>
+      <div class="tip">有新版時，打開「直播輔助」會看到綠色提示。不會自己偷偷更新，要不要更新由你決定。</div>
+    </div>
+    <div class="step">
+      <div class="step-header"><span class="mini-num">4</span><h3>管理員給了新的壓縮包時</h3></div>
       <p>新包解壓縮到<strong>原本的資料夾</strong>覆蓋 → 雙擊「2_安裝或更新.bat」→ 看到「<strong>偵測到已安裝</strong>」時輸入 <strong>1（更新設定）</strong>。Twitch 登入、OBS 密碼和你在「調整設定」改過的東西都會沿用，不用重打。<br>以前是複製 Token 安裝的人，更新時會問要不要改成自動續期，輸入 <code>y</code> 再按一次授權就好（建議）。</p>
       <div class="warn">如果更新時出現「在這個資料夾沒有找到已安裝的直播輔助」，代表新包解壓到別的地方了。先按 Enter 取消，把新包改解壓到原本的資料夾再執行，避免電腦裡裝成兩份。</div>
     </div>
@@ -419,6 +433,7 @@
 <!-- Step 3 OBS 來源 -->
 <div class="section" id="sources">
   <div class="section-title"><span class="step-num">3</span> 在 OBS 加入畫面來源</div>
+  <div class="tip">安裝時選了「自動建立」的人<strong>這一步可以跳過</strong>。之後想補做：開 OBS，再開「直播輔助」輸入 6 → 6。</div>
   <p class="what">加來源的方法：先在左下角點選場景，再到旁邊的「<strong>來源</strong>」區塊按 <strong>＋</strong>。</p>
   <div class="steps">
     <div class="step">
@@ -667,7 +682,7 @@
 
   <details>
     <summary>雙擊「3_直播輔助.bat」後視窗一閃就不見</summary>
-    <p>請重新執行一次「2_安裝或更新.bat」選 1 更新設定。如果還是一樣，把「NOALBS_你的Twitch帳號」資料夾裡的「直播輔助.log」傳給管理員。</p>
+    <p>執行「4_更新或修復.bat」，輸入 y 修復。如果還是一樣，把「NOALBS_你的Twitch帳號」資料夾裡的「直播輔助.log」傳給管理員。</p>
   </details>
   <details>
     <summary>畫面一直在 IRL 和 BRB 之間跳來跳去</summary>
