@@ -1,20 +1,18 @@
 {
-    "version":  "20261224.2",
-    "publishedAt":  "2026-12-24T14:44:04+08:00",
+    "version":  "20261224.3",
+    "publishedAt":  "2026-12-24T23:10:18+08:00",
     "notes":  [
-                  "直播輔助選 7 就能更新、修復，也可以退回上一版",
-                  "連不上說明網站時也能修復",
-                  "程式當掉會自動重開",
-                  "更新時保留你改過的設定"
+                  "更新和修復都在直播輔助選 7",
+                  "備用檔改名為「直播輔助打不開時用這個.bat」，平常不用點"
               ],
-    "file":  "irl-update-20261224.2.zip",
-    "size":  61590,
-    "sha256":  "18E5FE8B4ACBA65BB702D4882D259D62A5DE3EF3D1B595FCC13E93AACA3D2B23",
-    "contentHash":  "DBF97152575812A4A965EE44235173F616983E253170934BA5B10E95C45BC3F7",
+    "file":  "irl-update-20261224.3.zip",
+    "size":  61859,
+    "sha256":  "9D9510D194BB24084A83F21A3ED4DC00F04ECB13F1421108CFD921FDB236FA24",
+    "contentHash":  "714EB3CD3D99413E6EDBDAD423C96D9DD7011B12093F58AA53F465EC6D394C19",
     "files":  [
                   {
                       "name":  "install_noalbs_core.ps1",
-                      "sha256":  "3DAE46C567FD8B0D834B0A529F805A2B867589E93E4C7316521898DD35C067F4"
+                      "sha256":  "8F84C4CDFB3E86134D13B7ED13EED7A07F4218941E64CF7127302C142ECA9982"
                   },
                   {
                       "name":  "brb_server.ps1",
@@ -30,7 +28,7 @@
                   },
                   {
                       "name":  "irl_update.ps1",
-                      "sha256":  "3D762FB9FE145BF8B335C71E1DF5E8A6E377298AEC097D1C56DC09EC0A48199D"
+                      "sha256":  "61F5B7CEB33AE98CC963C99390E4DA552CFA5DAE747B3904B3A725ACCDEDCB32"
                   },
                   {
                       "name":  "brb-clips.html",
@@ -42,7 +40,7 @@
                   },
                   {
                       "name":  "update-version.txt",
-                      "sha256":  "0E9F96C6A68D307711CD0F940DBDB7E80A8F4262AE3EA83274CED48F50119C83"
+                      "sha256":  "429449BDC1F25995A72A9F18FB13B464CF5CFB30B22299E0089A29065EA45B8C"
                   }
               ]
 }
